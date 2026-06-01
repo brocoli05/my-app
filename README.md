@@ -1,31 +1,119 @@
 # Artwork Gallery
-Artwork Gallery is a web application built using React, Next.js, and MongoDB. It allows users to search for Metropolitan artworks and save favorites, integrating data from an external API source.
+
+A full-stack web application for searching and saving artworks from the Metropolitan Museum of Art. Built with Next.js, React, and MongoDB.
+
+**[Live Demo](https://my-app-omega-roan-51.vercel.app/)**
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Next.js (SSR) |
+| Backend | Next.js API Routes |
+| Database | MongoDB |
+| Auth | JSON Web Tokens (JWT) |
+| Testing | Cypress (E2E) |
+| Deployment | Vercel |
+
+---
 
 ## Features
-- **Search Functionality**: Users can search for Metropolitan artworks by various criteria such as title, artist, or category.
-- **Save Favorites**: Users can save their favorite artworks for easy access later.
-- **Server Rendering**: Implemented functional components to enhance server rendering, providing faster load times and improved performance.
-- **Secure Authentication**: Leveraged JSON Web Tokens (JWT) for secure user authentication, ensuring only authenticated users have access to certain features and data.
 
-## Skills
-![Static Badge](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&labelColor=black) 
-![Static Badge](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&labelColor=black)
-![Static Badge](https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=nodedotjs&labelColor=black)
-![Static Badge](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongoDB&labelColor=black)
-![Static Badge](https://img.shields.io/badge/cypress-69D3A7?style=for-the-badge&logo=cypress&labelColor=black)
-![Static Badge](https://img.shields.io/badge/jest-C21325?style=for-the-badge&logo=jest&labelColor=black)
-![Static Badge](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&labelColor=black)
-![Static Badge](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&labelColor=black)
-- API Integration: <a href="https://readme.com/" target="_blank">The Metropolitan Museum of Art Collection API</a>
-- Authentication: JSON Web Tokens (JWT)
-- Testing: Unit Testing, E2E (End to End) Testing 
-- Deployment: [Artwork Gallery](https://my-app-omega-roan-51.vercel.app/)
+- **Artwork Search** — Query the Metropolitan Museum of Art Collection API by title, artist, or category
+- **Favorites** — Save and manage a personal list of artworks per authenticated user
+- **JWT Authentication** — Protected routes redirect unauthenticated users to login; tokens validated server-side
+- **Server-Side Rendering** — Pages rendered on the server via Next.js for faster initial load
 
+---
+
+## API Routes
+
+| Method | Endpoint | Description | Auth Required |
+|---|---|---|---|
+| GET | `/api/artworks` | Search Met Museum Collection API | No |
+| POST | `/api/auth/login` | Authenticate user, return JWT | No |
+| GET | `/api/favorites` | Get saved favorites for current user | Yes |
+| POST | `/api/favorites` | Save an artwork to favorites | Yes |
+| DELETE | `/api/favorites/:id` | Remove an artwork from favorites | Yes |
+
+---
+
+## Project Structure
+
+```
+src/
+├── pages/
+│   ├── api/          # Route handlers (auth, artworks, favorites)
+│   ├── login.js      # Login page
+│   ├── search.js     # Protected search page
+│   └── favourites.js # Protected favorites page
+├── components/       # Reusable UI components
+├── lib/
+│   ├── mongodb.js    # MongoDB connection helper
+│   └── auth.js       # JWT utility functions
+└── cypress/
+    └── e2e/          # E2E test specs
+```
+
+---
 
 ## Getting Started
-To run the project locally, follow these steps:
 
-1. Clone the repository: git clone https://github.com/brocoli05/my-app.git
-2. Install dependencies: npm install
-3. Set up MongoDB and configure connection settings in .env file.
-4. Start the development server: npm run dev
+### Prerequisites
+
+- Node.js 18+
+- MongoDB instance (local or Atlas)
+
+### Installation
+
+```bash
+git clone https://github.com/brocoli05/my-app.git
+cd my-app
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Testing
+
+E2E tests are written in Cypress, covering the core authentication flow.
+
+### Run Tests
+
+```bash
+# Open Cypress Test Runner
+npx cypress open
+
+# Run headless
+npx cypress run
+```
+
+### Test Coverage
+
+**Authentication Flow (`login.cy.js`)**
+
+| Test | Description |
+|---|---|
+| Protected route redirect | Unauthenticated access to `/search` redirects to `/login` |
+| Invalid credentials rejected | Invalid input keeps user on `/login` |
+| Valid credentials granted | Successful login redirects to `/favourites` |
+
